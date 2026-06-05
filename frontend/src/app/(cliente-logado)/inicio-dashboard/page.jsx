@@ -47,31 +47,31 @@ export default function Page() {
             }}
           >
 
-            {/* ESQUERDA */}
-            <div>
-              <p
-                style={{
-                  color: "#8f8f8f",
-                  marginBottom: "8px",
-                  fontSize: "1rem",
-                }}
-              >
-                Bem-vindo(a),
-              </p>
+          {/* ESQUERDA */}
+          <div style={{ display: "flex", alignItems: "baseline", gap: "12px" }}>
+            <p
+              style={{
+                color: "#8f8f8f",
+                margin: 0,
+                fontSize: "1.5rem",
+              }}
+            >
+              Bem-vindo(a),
+            </p>
 
-              <h1
-                style={{
-                  fontSize: "3.7rem",
-                  color: "#221f20",
-                  margin: 0,
-                  fontWeight: "700",
-                  letterSpacing: "-2px",
-                  lineHeight: "1",
-                }}
-              >
-                {usuario?.nome}
-              </h1>
-            </div>
+            <p
+              style={{
+                fontSize: "2.0rem",
+                color: "#221f20",
+                margin: 0,
+                fontWeight: "700",
+                letterSpacing: "-2px",
+                lineHeight: "1",
+              }}
+            >
+              {usuario?.nome}
+            </p>
+          </div>
 
             {/* BOTÃO */}
             <button
@@ -88,7 +88,7 @@ export default function Page() {
                 cursor: "pointer",
               }}
             >
-              Ver relatório completo
+              <a href="/dashboard">Ver dashboard completo</a>
             </button>
           </div>
 

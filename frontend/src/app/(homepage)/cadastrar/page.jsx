@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { criarUsuario } from "../../../api";
+import { criarUsuario, loginUsuario } from "../../../api";
 import { toast } from "sonner";
 import { useSearchParams } from "next/navigation";
 
@@ -73,15 +73,29 @@ export default function RegisterPage() {
 
       if (response && response.sucesso) {
 
+        const loginResponse = await loginUsuario({
+          email: email.trim().toLowerCase(),
+          senha
+        });
+
+        if (!loginResponse?.sucesso) {
+          toast.error("Erro ao realizar login automático.");
+          return;
+        }
+
         toast.success("Cadastro realizado com sucesso.");
 
         setTimeout(() => {
-          window.location.href = "/login"
-        }, 1500);
+          window.location.href = "/cadastrar-empresa";
+        }, 1000);
 
       } else {
 
-        toast.error(response?.erro || response?.mensagem || "Erro ao cadastrar usuário.");
+        toast.error(
+          response?.erro ||
+          response?.mensagem ||
+          "Erro ao cadastrar usuário."
+        );
 
       }
 
@@ -166,7 +180,7 @@ export default function RegisterPage() {
                 }}
               >
                 <img
-                  src="/painelsolar.jpg"
+                  src="/conta-luminar.avif"
                   alt="Painéis solares"
                   className="w-100 h-100"
                   style={{ objectFit: "cover" }}
@@ -179,13 +193,12 @@ export default function RegisterPage() {
                   className="mb-3"
                   style={{
                     color: "#221f20",
-                    fontSize: "clamp(3.2rem, 6vw, 5rem)",
+                    fontSize: "clamp(3.2rem, 6vw, 3.8rem)",
                     fontWeight: 900,
                     lineHeight: 1,
                   }}
                 >
-                  Junte-se à <br />
-                  <span style={{ color: "#f5bd31" }}>Luminar</span>
+                  Conta <span style={{ color: "#f5bd31" }}>Luminar</span>
                 </h1>
 
                 <p
@@ -193,11 +206,11 @@ export default function RegisterPage() {
                   style={{
                     maxWidth: "560px",
                     color: "#221f20",
-                    fontSize: "clamp(1.45rem, 2.6vw, 2.05rem)",
+                    fontSize: "clamp(1.45rem, 2.6vw, 2.0rem)",
                     lineHeight: 1.15,
                   }}
                 >
-                  Comece sua jornada rumo à independência energética hoje mesmo.
+                  Preencha seus dados de usuário para tornar-se um cliente.
                 </p>
 
               </div>
@@ -317,17 +330,6 @@ export default function RegisterPage() {
                   >
                     {loading ? "Cadastrando..." : "Cadastrar"}
                   </button>
-
-                  <p className="text-center small mb-0 text-dark">
-                    Já tem uma conta?{" "}
-                    <a
-                      href="/login"
-                      className="text-decoration-none fw-bold"
-                      style={{ color: "#f5bd31" }}
-                    >
-                      Faça login
-                    </a>
-                  </p>
 
                 </form>
 
