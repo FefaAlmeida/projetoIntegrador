@@ -1,111 +1,221 @@
 .page {
-  overflow-x: hidden;
+  min-height: 100vh;
+  padding: 40px 0;
   font-family: "Poppins", sans-serif;
-  background-color: #f4f4f4;
 }
 
-.main {
-  padding-top: 60px;
-  padding-bottom: 80px;
+.container {
+  max-width: 1300px;
 }
 
-.shell {
-  max-width: 1200px;
-  background: transparent;
+.topbar {
+  margin-bottom: 40px;
 }
 
-.pageTitle {
-  font-size: 1.8rem;
+.welcomeText {
+  color: #a0a0a0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.userName {
   color: #221f20;
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -1px;
 }
 
 .highlight {
   color: #febd17;
 }
 
-/* Botão de abrir modal superior */
-.openModalButton {
-  color: #221f20;
-  background-color: #febd17;
+/* Botão Superior Premium */
+.dashboardButton {
+  height: 52px;
+  padding: 0 24px;
+  color: #221f20 !important;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background: #febd17 !important;
   border: none;
-  border-radius: 10px;
-  box-shadow: 0 4px 12px rgba(254, 189, 23, 0.25);
+  border-radius: 14px;
+  box-shadow: 0 4px 14px rgba(254, 189, 23, 0.25);
   transition: all 0.2s ease;
 }
 
-.openModalButton:hover {
-  background-color: #e5a910;
+.dashboardButton:hover {
   transform: translateY(-1px);
+  background: #e5a912 !important;
+  box-shadow: 0 6px 20px rgba(254, 189, 23, 0.4) !important;
 }
 
-/* Grid de Cards de Chamados */
-.chamadoCard {
-  background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
-  transition: transform 0.2s, box-shadow 0.2s;
+/* Cards de Métricas */
+.metricCard {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 18px;
+  border: 1px solid #f0f0f0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.01);
 }
 
-.chamadoCard:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+.metricIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
 }
 
-.cardId {
-  color: #a0aec0;
-  letter-spacing: 0.05em;
+.metricLabel {
+  display: block;
+  font-size: 0.85rem;
+  color: #7a7a7a;
+  font-weight: 500;
 }
 
-.cardTitle {
+.metricValue {
+  font-size: 1.6rem;
+  font-weight: 700;
   color: #221f20;
-  font-size: 1.15rem;
+  margin: 0;
 }
 
-.cardDesc {
-  color: #718096;
-  line-height: 1.5;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
+/* Shell do Histórico */
+.shell {
+  border-radius: 20px;
+  border: 1px solid #eef0f2;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
   overflow: hidden;
 }
 
-/* Estrutura Moderna da Janela Modal Pop-up */
+/* Filtros Modulares */
+.filterBar {
+  background-color: #fafafa;
+}
+
+.filterBtn {
+  background: transparent;
+  border: none;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #7a7a7a;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.filterBtn:hover {
+  color: #221f20;
+  background-color: #f0f0f0;
+}
+
+.filterBtnActive {
+  color: #221f20 !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+/* Customização de Linhas e Tabela */
+.customTable thead th {
+  background-color: #fafafa;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 1px solid #eef0f2;
+}
+
+.tableRow {
+  border-bottom: 1px solid #f7f8f9;
+  transition: background-color 0.15s ease;
+}
+
+.tableRow:hover {
+  background-color: #fdfdfd !important;
+}
+
+.tableDesc {
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 0.9rem;
+}
+
+/* Botões de Ações na Grid */
+.btnDetails {
+  background-color: #f4f5f6;
+  color: #4a5568;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: none;
+  transition: all 0.2s ease;
+}
+
+.btnDetails:hover {
+  background-color: #221f20;
+  color: #ffffff;
+}
+
+.btnActionDelete {
+  background-color: transparent;
+  color: #e53e3e;
+  font-weight: 600;
+  font-size: 0.85rem;
+  padding: 6px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.btnActionDelete:hover {
+  background-color: #fff5f5;
+  border-color: #fed7d7;
+}
+
+/* Modais Estrutura */
 .modalOverlay {
   position: fixed;
   top: 0;
   left: 0;
   width: 100vw;
   height: 100vh;
-  background-color: rgba(34, 31, 32, 0.5); /* Cortina escura translúcida Luminar */
-  backdrop-filter: blur(4px);
+  background-color: rgba(34, 31, 32, 0.4);
+  backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1050;
-  animation: fadeIn 0.2s ease-out;
 }
 
-.modalShell {
-  background-color: #ffffff;
+.modalContent {
   width: 100%;
-  max-width: 650px;
-  border-radius: 20px;
+  max-width: 620px;
+  border-radius: 24px !important;
+  border: none !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15) !important;
   overflow: hidden;
-  animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .modalHeader {
   background-color: #221f20;
+  border-bottom: none;
 }
 
 .closeModalButton {
   background: transparent;
   border: none;
   color: #ffffff;
-  font-size: 1.1rem;
-  opacity: 0.7;
-  transition: opacity 0.2s;
+  font-size: 1.2rem;
+  opacity: 0.6;
+  transition: all 0.2s;
 }
 
 .closeModalButton:hover {
@@ -113,86 +223,85 @@
   color: #febd17;
 }
 
-/* Campos de entrada internos */
-.field {
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
-  padding: 12px;
-  font-size: 0.95rem;
-  background-color: #f8fafc;
-}
-
-.field:focus {
-  border-color: #febd17;
-  box-shadow: 0 0 0 3px rgba(254, 189, 23, 0.15);
-  background-color: #ffffff;
-}
-
-.textarea {
-  resize: none;
-}
-
-/* Enviar da modal */
-.submitButton {
-  color: #221f20 !important;
-  font-size: 1.05rem;
-  background-color: #febd17 !important;
-  border: none;
+.modalField {
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(254, 189, 23, 0.2);
-  transition: all 0.2s ease;
-}
-
-.submitButton:hover {
-  background-color: #e5a910 !important;
-}
-
-/* Badges e Tags elegantes */
-.badge {
-  display: inline-block;
-  padding: 4px 10px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  border-radius: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-}
-
-/* Estados e Cores Luminar */
-.ABERTO { background-color: #e3effd; color: #1d4ed8; }
-.EM_ANDAMENTO { background-color: #fffbeb; color: #b45309; }
-.CONCLUIDO { background-color: #f0fdf4; color: #15803d; }
-.CANCELADO { background-color: #fef2f2; color: #b91c1c; }
-
-.BAIXA { background-color: #f3f4f6; color: #4b5563; }
-.MEDIA { background-color: #ffedd5; color: #c2410c; }
-.ALTA { background-color: #fee2e2; color: #dc2626; }
-
-/* Botão de Cancelar interno do card */
-.cancelButton {
-  background-color: transparent;
-  color: #ef4444;
-  border: 1px solid #fee2e2;
-  border-radius: 8px;
-  padding: 6px 14px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  font-size: 0.9rem;
+  padding: 12px;
   transition: all 0.2s;
 }
 
-.cancelButton:hover {
-  background-color: #ef4444;
-  color: #ffffff;
-  border-color: #ef4444;
+.modalField:focus {
+  border-color: #febd17 !important;
+  box-shadow: 0 0 0 4px rgba(254, 189, 23, 0.1) !important;
 }
 
-/* Animações fluidas */
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.submitButton {
+  background: #febd17;
+  color: #221f20;
+  border: none;
+  border-radius: 12px;
+  padding: 10px 24px;
+  transition: all 0.2s;
 }
 
-@keyframes slideUp {
-  from { transform: translateY(20px); opacity: 0; }
-  to { transform: translateY(0); opacity: 1; }
+.submitButton:hover {
+  background: #e5a912;
+}
+
+.btnSecondaryStyle {
+  background-color: #f4f5f6;
+  color: #4a5568;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  transition: all 0.2s;
+}
+
+.btnSecondaryStyle:hover {
+  background-color: #e4e7eb;
+}
+
+/* Container de resposta amarela refinado */
+.responseContainer {
+  padding: 24px;
+  border-radius: 16px;
+  background-color: #fffdf5;
+  border: 1px solid #fef3c7;
+  border-left: 4px solid #febd17;
+}
+
+.responseTitle {
+  color: #b45309;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+}
+
+/* Badges minimalistas */
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.ABERTO { background-color: #eff6ff; color: #2563eb; }
+.EM_ANDAMENTO { background-color: #fff7ed; color: #ea580c; }
+.CONCLUIDO { background-color: #f0fdf4; color: #16a34a; }
+.CANCELADO { background-color: #fef2f2; color: #dc2626; }
+
+.BAIXA { background-color: #f4f4f5; color: #71717a; }
+.MEDIA { background-color: #fef3c7; color: #d97706; }
+.ALTA { background-color: #fee2e2; color: #dc2626; }
+
+@media (max-width: 768px) {
+  .page { padding: 20px 10px; }
+  .userName { font-size: 1.8rem; }
+  .filterBar { justify-content: center; }
 }
