@@ -140,7 +140,7 @@ export default function PageAdm() {
   const metricasGerenciais = [
     {
       icon: "bi-people-fill",
-      title: "Clientes Ativos",
+      title: "Clientes",
       text: "Total de empresas cadastradas na plataforma.",
       value: `${totalClientes} empresas`,
     },

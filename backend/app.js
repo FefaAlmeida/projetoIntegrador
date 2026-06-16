@@ -68,7 +68,7 @@ app.use('/api/pagamentos', pagamentoRotas);
 app.use('/api/instalacoes', instalacaoRotas); 
 app.use('/api/dashboard', dashboardRotas);
 app.use('/api/cliente/financeiro', financeiroClienteRotas);
-app.use('/api/financeiro/admin', financeiroRotas);
+app.use('/api/financeiro', financeiroRotas);
 
 
 // 3. ROTA RAIZ - MAPA DA DOCUMENTAÇÃO COMPLETA
@@ -88,8 +88,8 @@ app.get('/', (req, res) => {
             tecnicos: '/api/tecnicos',
             chamados: '/api/chamados',
             pagamentos: '/api/pagamentos',
-            financeiro_adm: '/api/financeiro/admin',
-            financeiro_cliente: '/api/financeiro/cliente',
+            financeiro_adm: '/api/financeiro',
+            financeiro_cliente: '/api/cliente/financeiro',
             dashboard: '/api/dashboard'
         },
         documentacao: {
@@ -172,12 +172,12 @@ app.get('/', (req, res) => {
             excluirRegistroChamado: 'DELETE /api/chamados/:id',
 
             // Financeiro ADM, Cliente & Pagamentos Gerais
-            getFinanceiroAdmin: 'GET /api/financeiro/admin',
-            atualizarStatusPagamentoAdmin: 'PATCH /api/financeiro/admin/:id/status',
-            getFinanceiroCliente: 'GET /api/financeiro/cliente',
-            inicializarParcelamentoCliente: 'POST /api/financeiro/cliente/setup',
-            alterarFormaPagamentoCliente: 'PATCH /api/financeiro/cliente/forma-pagamento',
-            pagarParcelaCliente: 'POST /api/financeiro/cliente/:id/pagar', 
+            getFinanceiroAdmin: 'GET /api/financeiro',
+            atualizarStatusPagamentoAdmin: 'PATCH /api/financeiro/:id/status',
+            getFinanceiroCliente: 'GET /api/cliente/financeiro',
+            inicializarParcelamentoCliente: 'POST /api/cliente/financeiro/setup',
+            alterarFormaPagamentoCliente: 'PATCH /api/cliente/financeiro/forma-pagamento',
+            pagarParcelaCliente: 'POST /api/cliente/financeiro/:id/pagar', 
         }
     });
 });

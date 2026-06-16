@@ -8,7 +8,7 @@ import styles from "./page.module.css";
 export default function GerenciarEmpresasPage() {
   // Estados de Listagem e Controle de Interface
   const [empresas, setEmpresas] = useState([]);
-  const [buscaNome, setBuscaNome] = useState("");
+  const [buscaCnpj, setBuscaCnpj] = useState("");
   const [filtroStatus, setFiltroStatus] = useState("TODOS"); 
   const [loading, setLoading] = useState(false);
 
@@ -34,7 +34,6 @@ export default function GerenciarEmpresasPage() {
       if (response) {
         let dadosBrutos = [];
 
-        // 1. Identifica onde estão os dados na resposta da API
         if (response.empresas && Array.isArray(response.empresas)) {
           dadosBrutos = response.empresas;
         } else if (response.dados && Array.isArray(response.dados)) {
@@ -45,10 +44,10 @@ export default function GerenciarEmpresasPage() {
           dadosBrutos = response.dados || response.empresas || [];
         }
 
-        // 2. TRADUÇÃO/MAPEAMENTO: Adapta o formato do Banco de Dados para o Front-end
         const empresasTratadas = dadosBrutos.map((empresa) => ({
           id_empresa: empresa.id_empresa || empresa.id,
           nome: empresa.nome_empresa || empresa.nome,
+          cnpj: empresa.cnpj || "", 
           email: empresa.email_principal || empresa.email,
           telefone: empresa.telefone_principal || empresa.telefone,
           status: empresa.status_empresa 
@@ -69,12 +68,11 @@ export default function GerenciarEmpresasPage() {
     }
   }
 
-  // FILTRAGEM FRONT-END
   const empresasFiltradas = empresas.filter((empresa) => {
-    const correspondeNome = empresa?.nome?.toLowerCase().includes(buscaNome.toLowerCase());
+    const correspondeCnpj = empresa?.cnpj?.toLowerCase().includes(buscaCnpj.toLowerCase());
     const correspondeStatus = filtroStatus === "TODOS" || empresa?.status?.toUpperCase() === filtroStatus;
     
-    return correspondeNome && correspondeStatus;
+    return correspondeCnpj && correspondeStatus;
   });
 
   function fecharModal(idModal) {
@@ -88,7 +86,6 @@ export default function GerenciarEmpresasPage() {
     }
   }
 
-  // Abre o modal de visualização e seta os dados da empresa escolhida
   function abrirModalDetalhes(empresa) {
     setEmpresaDetalhe(empresa);
   }
@@ -178,7 +175,7 @@ export default function GerenciarEmpresasPage() {
           </div>
           
           <div className="d-flex flex-column flex-sm-row gap-3 mt-3 mt-md-0 align-items-sm-center">
-            {/* Barra de Pesquisa por Nome */}
+            {/* Barra de Pesquisa por CNPJ */}
             <div className={`input-group shadow-sm ${styles.searchGroup}`} style={{ minWidth: "300px" }}>
               <span className="input-group-text bg-white border-end-0 text-muted">
                 <i className="bi bi-search"></i>
@@ -186,9 +183,9 @@ export default function GerenciarEmpresasPage() {
               <input
                 type="text"
                 className="form-control border-start-0 ps-1"
-                placeholder="Pesquisar por razão social..."
-                value={buscaNome}
-                onChange={(e) => setBuscaNome(e.target.value)}
+                placeholder="Pesquisar por CNPJ..."
+                value={buscaCnpj}
+                onChange={(e) => setBuscaCnpj(e.target.value)}
                 disabled={loading}
               />
             </div>
@@ -229,18 +226,18 @@ export default function GerenciarEmpresasPage() {
               <thead className="table-light">
                 <tr className="text-secondary small fw-bold text-uppercase tracking-wider">
                   <th className="ps-4 py-3">ID</th>
-                  <th className="py-3">Razão Social / Nome</th>
+                  <th className="py-3">CNPJ</th> 
                   <th className="py-3">E-mail de Contato</th>
                   <th className="py-3">Telefone</th>
                   <th className="py-3">Status</th>
-                  <th className="py-3 text-end pe-4"></th>
+                  <th className="py-3 text-end pe-4">Ações</th>
                 </tr>
               </thead>
               <tbody>
                 {empresasFiltradas.map((empresa) => (
                   <tr key={empresa?.id_empresa || empresa?.id} className={styles.tableRow}>
                     <td className="ps-4 py-3 fw-bold text-dark">#{empresa?.id_empresa || empresa?.id}</td>
-                    <td className="py-3 fw-semibold text-dark">{empresa?.nome}</td>
+                    <td className="py-3 fw-semibold text-dark">{empresa?.cnpj}</td> 
                     <td className="py-3 text-secondary">{empresa?.email}</td>
                     <td className="py-3 text-dark fw-medium">{empresa?.telefone}</td>
                     <td className="py-3">{renderBadgeStatus(empresa?.status)}</td>
@@ -258,8 +255,8 @@ export default function GerenciarEmpresasPage() {
                           <i className="bi bi-eye-fill me-1"></i> Detalhes
                         </button>
                         
-                        {/* Botão Inativar (Visível se Ativa) */}
-                        {empresa?.status?.toUpperCase() === "ATIVO" && (
+                        {/* Renderizações Condicionais devidamente encapsuladas dentro da tag <td> */}
+                        {empresa?.status?.toUpperCase() === "ATIVO" ? (
                           <button
                             data-bs-toggle="modal"
                             data-bs-target="#modalConfirmarInativar"
@@ -269,10 +266,7 @@ export default function GerenciarEmpresasPage() {
                           >
                             <i className="bi bi-building-dash-fill me-1"></i> Inativar
                           </button>
-                        )}
-
-                        {/* Botão Reativar (Visível se Inativa) */}
-                        {empresa?.status?.toUpperCase() === "INATIVO" && (
+                        ) : (
                           <button
                             data-bs-toggle="modal"
                             data-bs-target="#modalConfirmarReativar"
@@ -318,6 +312,11 @@ export default function GerenciarEmpresasPage() {
                   </div>
 
                   <div>
+                    <span className="text-muted fw-semibold small d-block mb-1">CNPJ</span>
+                    <input type="text" className="form-control bg-light" readOnly value={empresaDetalhe.cnpj || ""} />
+                  </div>
+
+                  <div>
                     <span className="text-muted fw-semibold small d-block mb-1">E-mail de Contato</span>
                     <input type="text" className="form-control bg-light" readOnly value={empresaDetalhe.email || ""} />
                   </div>
@@ -357,7 +356,7 @@ export default function GerenciarEmpresasPage() {
               </div>
               <h5 className="fw-bold text-dark mb-2">Confirmar Inativação</h5>
               <p className="text-muted small mb-4">
-                Tem certeza que deseja alterar o status desta empresa para **Inativo**? Esta ação afetará temporariamente os acessos integrados do cliente.
+                Tem certeza que deseja alterar o status desta empresa para Inativo?
               </p>
               <div className="d-flex gap-2 justify-content-center">
                 <button 
@@ -392,7 +391,7 @@ export default function GerenciarEmpresasPage() {
               </div>
               <h5 className="fw-bold text-dark mb-2">Confirmar Reativação</h5>
               <p className="text-muted small mb-4">
-                Tem certeza que deseja reativar o status desta empresa para **Ativo**? Os acessos e painéis do cliente serão restabelecidos imediatamente.
+                Tem certeza que deseja reativar o status desta empresa para Ativo?
               </p>
               <div className="d-flex gap-2 justify-content-center">
                 <button 
