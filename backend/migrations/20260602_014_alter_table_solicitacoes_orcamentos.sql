@@ -4,5 +4,5 @@
 
 USE luminar_api;
 
-ALTER TABLE solicitacoes_orcamento
+ALTER TABLE solicitacoes_orcamentos
 ADD COLUMN token_cadastro VARCHAR(255) NULL;

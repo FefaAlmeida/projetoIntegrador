@@ -1,0 +1,26 @@
+# Variáveis de ambiente locais
+.env
+.env.*
+!.env.example
+
+# Chaves, certificados e credenciais locais
+*.key
+*.pem
+*.p12
+*.pfx
+*.secret
+
+# Bancos locais, backups e exports
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.dump
+*.bak
+*.backup
+
+# Dependências e logs
+node_modules/
+*.log
